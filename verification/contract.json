@@ -1,0 +1,8 @@
+{
+  "scope": "IDNA/Punycode (RFC 3492) 国际化域名转 ASCII（xn-- 编码、LDH 规则、单标签 <=63 与总长 <=253 限制）。",
+  "domain": "纯 ASCII、UTF-8 中文/拉丁非 ASCII 标签、首尾连字符、空标签及 63/64 字节边界。",
+  "mutant": [
+    "label_len > 63",
+    "label_len > 64"
+  ]
+}
