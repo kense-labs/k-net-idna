@@ -1,4 +1,4 @@
-namespace core;
+namespace net_idna_core;
 import std;
 
 fn decode_utf8_points(label: const u8[:], pts: i64[64]&, count: i64&) -> bool {

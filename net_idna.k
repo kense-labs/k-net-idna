@@ -1,6 +1,6 @@
 namespace net_idna;
 import std;
-import .internal.core;
+import .internal.net_idna_core;
 
 struct IdnaResult {
     ok:        bool = false,
@@ -46,7 +46,7 @@ fn to_ascii(domain: const u8[:], out: u8[>..]&) -> IdnaResult {
                 }
                 for j in lbl.len {
                     var c = lbl[j];
-                    if !core::is_ldh_char(c) {
+                    if !net_idna_core::is_ldh_char(c) {
                         return IdnaResult { ok: false, rc: 2, .. };
                     }
                     if c >= 65 && c <= 90 { c += 32; }
@@ -55,13 +55,13 @@ fn to_ascii(domain: const u8[:], out: u8[>..]&) -> IdnaResult {
             } else {
                 var pts:   i64[64] = [0; 64];
                 var n_pts: i64     = 0;
-                if !core::decode_utf8_points(lbl, pts, n_pts) {
+                if !net_idna_core::decode_utf8_points(lbl, pts, n_pts) {
                     return IdnaResult { ok: false, rc: 2, .. };
                 }
                 if pts[0] == 45 || pts[n_pts - 1] == 45 {
                     return IdnaResult { ok: false, rc: 4, .. };
                 }
-                core::punycode_encode(pts, n_pts, enc);
+                net_idna_core::punycode_encode(pts, n_pts, enc);
                 puny += 1;
             }
             let label_len = enc.len;
