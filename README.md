@@ -1,6 +1,6 @@
 # k-net-idna
 
-K0415 · 国际化域名 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0415 · 国际化域名 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 IDNA/Punycode (RFC 3492) 国际化域名转 ASCII（xn-- 编码、LDH 规则、单标签 <=63 与总长 <=253 限制）。
 
@@ -11,7 +11,7 @@ IDNA/Punycode (RFC 3492) 国际化域名转 ASCII（xn-- 编码、LDH 规则、�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import net_idna;`：
 
 ```sh
-k add kense-labs/k-net-idna --version "^0.1.0"
+k add kense-labs/k-net-idna --version "^0.1.1"
 k lock
 k audit
 ```
