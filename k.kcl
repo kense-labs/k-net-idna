@@ -1,6 +1,6 @@
 package {
     name = "net_idna"
-    version = "0.1.1"
+    version = "0.1.2"
     license = "MIT"
     edition = "2026"
     description = "K0415 K 国际化域名 (网络服务 / 网络基础)"
