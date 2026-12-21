@@ -10,7 +10,7 @@ struct IdnaResult {
     out_len:   i64  = 0,
 }
 
-fn idna_diagnostic(rc: i64) -> const u8[:] {
+inline fn idna_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "empty_domain"; }
     if rc == 2 { return "invalid_utf8_or_char"; }
@@ -31,7 +31,7 @@ fn to_ascii(domain: const u8[:], out: u8[>..]&) -> IdnaResult {
 
     for i in 0..domain.len + 1 {
         if i == domain.len || domain[i] == 46 {
-            let lbl = domain[start..i];
+            let lbl = net_idna_core::_k_sub(domain[..], start, i);
             if lbl.len == 0 {
                 return IdnaResult { ok: false, rc: 3, .. };
             }
@@ -58,7 +58,7 @@ fn to_ascii(domain: const u8[:], out: u8[>..]&) -> IdnaResult {
                 if !net_idna_core::decode_utf8_points(lbl, pts, n_pts) {
                     return IdnaResult { ok: false, rc: 2, .. };
                 }
-                if pts[0] == 45 || pts[n_pts - 1] == 45 {
+                if pts[0] == 45 || pts[(n_pts - 1) & 63] == 45 {
                     return IdnaResult { ok: false, rc: 4, .. };
                 }
                 net_idna_core::punycode_encode(pts, n_pts, enc);

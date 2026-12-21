@@ -1,7 +1,12 @@
 namespace net_idna_core;
 import std;
 
-fn decode_utf8_points(label: const u8[:], pts: i64[64]&, count: i64&) -> bool {
+inline fn _k_sub(b: const u8[:], a: i64, c: i64) -> const u8[:] {
+    let lo = if a < 0 { 0 } else if a > b.len { b.len } else { a };
+    let hi = if c < lo { lo } else if c > b.len { b.len } else { c };
+    return b[lo..hi];
+}
+inline fn decode_utf8_points(label: const u8[:], pts: i64[64]&, count: i64&) -> bool {
     var i: i64 = 0;
     count = 0;
     while i < label.len {
@@ -29,18 +34,18 @@ fn decode_utf8_points(label: const u8[:], pts: i64[64]&, count: i64&) -> bool {
         } else {
             return false;
         }
-        pts[count] = cp;
+        pts[(count) & 63] = cp;
         count += 1;
     }
     return count > 0;
 }
 
-fn digit_to_basic(d: i64) -> u8 {
+inline fn digit_to_basic(d: i64) -> u8 {
     if d < 26 { return (97 + d) as u8; }
     return (48 + (d - 26)) as u8;
 }
 
-fn adapt(delta_in: i64, numpoints: i64, firsttime: bool) -> i64 {
+inline fn adapt(delta_in: i64, numpoints: i64, firsttime: bool) -> i64 {
     var d = if firsttime { delta_in / 700 } else { delta_in / 2 };
     d += d / numpoints;
     var k: i64 = 0;
@@ -51,11 +56,11 @@ fn adapt(delta_in: i64, numpoints: i64, firsttime: bool) -> i64 {
     return k + (36 * d) / (d + 38);
 }
 
-fn punycode_encode(pts: i64[64], n_pts: i64, out: u8[>..]&) -> bool {
+inline fn punycode_encode(pts: const i64[64]&, n_pts: i64, out: u8[>..]&) -> bool {
     out.append("xn--");
     var b: i64 = 0;
     for i in n_pts {
-        let cp = pts[i];
+        let cp = pts[(i) & 63];
         if cp < 128 {
             var ch = cp;
             if ch >= 65 && ch <= 90 { ch += 32; }
@@ -71,12 +76,12 @@ fn punycode_encode(pts: i64[64], n_pts: i64, out: u8[>..]&) -> bool {
     while h < n_pts {
         var m: i64 = 0x110000;
         for i in n_pts {
-            if pts[i] >= n && pts[i] < m { m = pts[i]; }
+            if pts[(i) & 63] >= n && pts[(i) & 63] < m { m = pts[(i) & 63]; }
         }
         delta += (m - n) * (h + 1);
         n = m;
         for i in n_pts {
-            var c = pts[i];
+            var c = pts[(i) & 63];
             if c >= 65 && c <= 90 { c += 32; }
             if c < n {
                 delta += 1;
@@ -104,6 +109,6 @@ fn punycode_encode(pts: i64[64], n_pts: i64, out: u8[>..]&) -> bool {
     return true;
 }
 
-fn is_ldh_char(b: u8) -> bool {
+inline fn is_ldh_char(b: u8) -> bool {
     return (b >= 97 && b <= 122) || (b >= 65 && b <= 90) || (b >= 48 && b <= 57) || b == 45;
 }
