@@ -1,6 +1,6 @@
 # 有限域契约验证
 
-- 实现提交 `3a001db5272eacce3c218b346e10ecf0e1805e28`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `066cce21abb719a17442c92d46cb1d12e5b34567`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为IDNA/Punycode (RFC 3492) 国际化域名转 ASCII（xn-- 编码、LDH 规则、单标签 <=63 与总长 <=253 限制）。
 - [独立判据及枚举](model.k) 生成 73 个观察值，期望为真的有 65 个，为假的有 8 个。
 - 输入边界为纯 ASCII、UTF-8 中文/拉丁非 ASCII 标签、首尾连字符、空标签及 63/64 字节边界。
